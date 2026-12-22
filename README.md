@@ -15,17 +15,23 @@ Reading about a mental model is easy; using one is harder. Each day here gives y
 
 Each week ends with a **review day**: a quiz where you identify which model fits a situation.
 
+The three weeks run as one day of light. Day 1 is first light, day 8 is noon, day 20 is night, and the final review is the next sunrise.
+
 ## How it's built
 
-- **Plain HTML, CSS and JavaScript:** no framework and no build step, hosted on GitHub Pages.
-- **Three.js**, loaded from a CDN. If the library fails to load, the page shows a clear message instead of a blank stage.
-- **Scene registry:** each day is one `MM.register({ id, day, week, title, tagline, prompt, body, mount(ctx) })` call in `scenes/week*.js`. The shared engine in `app.js` handles routing, rendering, camera framing, overlay labels, controls and theme-aware materials. It also cleans everything up when you switch days.
-- **Light, dark and auto themes**, and the site respects `prefers-reduced-motion`.
+- **Plain HTML, CSS and JavaScript modules:** no framework and no build step, hosted on GitHub Pages.
+- **Three.js 0.170** and the two fonts (Young Serif and Figtree) are served from this repo, so nothing loads from a CDN. If WebGL isn't available, the explainers still work.
+- **One file per world:** each `js/<model-id>.js` exports `{ look, build }`. `look` sets the sky, sun and fog; `build` makes the scene and its controls. Worlds load only when you open them.
+- **A shared stage:** `js/engine.js` handles rendering, camera framing, overlay labels, controls and small props, and cleans up when you switch days.
+- The hour of the day sets the page's colours, and the site respects `prefers-reduced-motion`.
 
 ```
-index.html        shell and navigation
-app.js            scene registry + shared Three.js engine
-scenes/           week1.js, week2.js, week3.js, reviews.js
+index.html          shell and styles
+js/main.js          the order of the days, their colours, navigation
+js/engine.js        shared Three.js stage, controls and props
+js/content.js       the written explainers
+js/review.js        the three review days (questions in review-data.js)
+js/<model-id>.js    one world per model
 ```
 
 ## Run it locally
